@@ -1,0 +1,243 @@
+/* ============================================================
+   GigShield Design System  — index.css
+   Tailwind v4 @theme tokens + reusable component classes
+   ============================================================
+   Palette rationale:
+   • Background:  Near-white #f8fafc — feels clean, not blinding
+   • Surface:     Pure white #ffffff — cards lift off the page
+   • Primary:     Indigo #4f46e5 — trust, authority, fintech
+   • Success:     Emerald #059669 — paid, active, safe
+   • Warning:     Amber  #d97706 — alerts, caution
+   • Danger:      Rose   #dc2626 — fraud, errors, denied
+   • Text:        Zinc 900/500 — excellent WCAG contrast
+   Font: Inter — the gold standard for data-heavy UIs
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ── Tailwind v4 @theme tokens ─────────────────────────────── */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Primary — Indigo (trust, authority) */
+  --color-primary-50:   #eef2ff;
+  --color-primary-100:  #e0e7ff;
+  --color-primary-200:  #c7d2fe;
+  --color-primary-400:  #818cf8;
+  --color-primary-500:  #6366f1;
+  --color-primary-600:  #4f46e5;
+  --color-primary-700:  #4338ca;
+  --color-primary-900:  #312e81;
+
+  /* Success — Emerald (active, paid, safe) */
+  --color-success-50:  #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-200: #a7f3d0;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+
+  /* Warning — Amber (alerts, risk) */
+  --color-warning-50:  #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+
+  /* Danger — Rose (fraud, errors, denied) */
+  --color-danger-50:  #fff1f2;
+  --color-danger-100: #ffe4e6;
+  --color-danger-200: #fecdd3;
+  --color-danger-500: #f43f5e;
+  --color-danger-600: #e11d48;
+  --color-danger-700: #be123c;
+
+  /* Surfaces */
+  --color-surface:       #ffffff;
+  --color-background:    #f8fafc;
+  --color-border:        #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted:     #94a3b8;
+  --color-text-disabled:  #cbd5e1;
+}
+
+/* ── Global Reset ──────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+}
+
+
+/* ── Reusable Component Classes ────────────────────────────── */
+@layer components {
+
+  /* ── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary-600 text-white shadow-sm hover:bg-primary-700 active:bg-primary-700 focus-visible:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-[var(--color-border)] bg-white text-[var(--color-text-primary)] shadow-sm hover:bg-slate-50 focus-visible:ring-slate-400;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-success-600 text-white shadow-sm hover:bg-success-700 focus-visible:ring-success-500;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-danger-600 text-white shadow-sm hover:bg-danger-700 focus-visible:ring-danger-500;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-transparent text-[var(--color-text-secondary)] hover:bg-slate-100 hover:text-[var(--color-text-primary)] focus-visible:ring-slate-400;
+  }
+
+  /* ── Form Elements ───────────────────────────────────── */
+  .input-field {
+    @apply w-full rounded-lg border border-[var(--color-border)] bg-white px-3.5 py-2.5 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] transition-all duration-150 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-60;
+  }
+
+  /* autofill styling for light theme */
+  .input-field:-webkit-autofill,
+  .input-field:-webkit-autofill:hover,
+  .input-field:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+  }
+
+  select.input-field {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-[var(--color-text-secondary)] mb-1.5;
+  }
+
+  .form-group {
+    @apply space-y-1.5;
+  }
+
+  /* ── Cards ───────────────────────────────────────────── */
+  .card {
+    @apply rounded-xl border border-[var(--color-border)] bg-white shadow-sm;
+  }
+
+  .card-hover {
+    @apply rounded-xl border border-[var(--color-border)] bg-white shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  /* ── Status Badges ───────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-success-50 text-success-700;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-warning-100 text-warning-700;
+  }
+
+  .badge-danger {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-danger-100 text-danger-700;
+  }
+
+  .badge-muted {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600;
+  }
+
+  .badge-primary {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold bg-primary-50 text-primary-700;
+  }
+
+  /* ── Page Header ─────────────────────────────────────── */
+  .page-header {
+    @apply mb-6 space-y-1;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-[var(--color-text-primary)];
+  }
+
+  .page-subtitle {
+    @apply text-sm text-[var(--color-text-muted)];
+  }
+
+  /* ── Divider ─────────────────────────────────────────── */
+  .divider {
+    @apply border-0 border-t border-[var(--color-border)];
+  }
+
+  /* ── Table ───────────────────────────────────────────── */
+  .data-table {
+    @apply w-full text-sm text-left border-collapse;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 font-semibold text-xs uppercase tracking-wider text-[var(--color-text-muted)] bg-slate-50 border-b border-[var(--color-border)];
+  }
+
+  .data-table td {
+    @apply px-4 py-3.5 border-b border-[var(--color-border)] text-[var(--color-text-secondary)] align-middle;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-0;
+  }
+
+  .data-table tbody tr {
+    @apply transition-colors hover:bg-slate-50/70;
+  }
+
+  /* ── Spinner ─────────────────────────────────────────── */
+  .spinner {
+    @apply inline-block w-5 h-5 rounded-full border-2 border-current border-t-transparent animate-spin;
+  }
+
+  /* ── Auth Layout ─────────────────────────────────────── */
+  .auth-scene {
+    @apply min-h-screen flex items-center justify-center bg-[var(--color-background)] p-4;
+  }
+
+  .auth-card {
+    @apply w-full max-w-md;
+  }
+
+  /* ── KPI Card ────────────────────────────────────────── */
+  .kpi-card {
+    @apply rounded-xl border border-[var(--color-border)] bg-white shadow-sm p-5 flex flex-col gap-3;
+  }
+
+  .kpi-value {
+    @apply text-3xl font-bold tracking-tight text-[var(--color-text-primary)];
+  }
+
+  .kpi-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)];
+  }
+}

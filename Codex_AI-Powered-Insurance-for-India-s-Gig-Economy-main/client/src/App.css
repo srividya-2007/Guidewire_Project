@@ -1,0 +1,18 @@
+/* ─── App.css — only global overrides needed beyond index.css ─── */
+
+/* react-toastify light overrides */
+:root {
+  --toastify-color-light: #fff;
+  --toastify-text-color-light: #0f172a;
+  --toastify-color-success: #059669;
+  --toastify-color-error:   #e11d48;
+  --toastify-color-warning: #d97706;
+  --toastify-color-info:    #4f46e5;
+  --toastify-font-family:   "Inter", system-ui, sans-serif;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }

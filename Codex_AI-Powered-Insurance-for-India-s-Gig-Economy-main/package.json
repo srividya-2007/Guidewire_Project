@@ -1,0 +1,14 @@
+{
+  "name": "gig-shield",
+  "version": "1.0.0",
+  "description": "GigShield — Income protection insurance for gig workers",
+  "scripts": {
+    "install-all": "npm install --prefix client && npm install --prefix server",
+    "start": "node server/server.js",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "cd server && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}
